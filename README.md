@@ -87,3 +87,4 @@ npm run test:e2e         # Playwright E2E (모바일/데스크톱)
 ## 라이선스
 
 [MIT License](LICENSE)
+
