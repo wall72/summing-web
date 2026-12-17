@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Summing Mobile: 9x9 숫자 배치 퍼즐 게임. 빌드 단계 없는 정적 HTML/CSS/바닐라 JS, 저장은 `localStorage` 가 기본. 선택적으로 Google Apps Script(Sheets) 서버 리더보드를 쓸 수 있음 (자체 백엔드 서버 없음).
+Summing: 9x9 숫자 배치 퍼즐 게임. 빌드 단계 없는 정적 HTML/CSS/바닐라 JS, 저장은 `localStorage` 가 기본. 선택적으로 Google Apps Script(Sheets) 서버 리더보드를 쓸 수 있음 (자체 백엔드 서버 없음).
 
 ## 실행 / 테스트
 

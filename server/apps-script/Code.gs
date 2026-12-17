@@ -1,4 +1,4 @@
-// Summing Mobile leaderboard backend: a Google Apps Script web app bound to a Google Sheet.
+// Summing leaderboard backend: a Google Apps Script web app bound to a Google Sheet.
 // API (see README.md):
 //   GET  ?action=list                      -> { ok, entries }
 //   POST { action: 'submit', name, score, moves, remaining, status } (as text/plain) -> { ok, entries }

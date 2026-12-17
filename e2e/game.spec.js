@@ -182,7 +182,7 @@ test('records saved by another tab are kept', async ({ context }) => {
     await seed(page, 'currentGame', savedGame({ board, stream: [7, 1, 2, 3, 4] }));
     await page.goto('/');
     // another tab writes a record after this tab has loaded the leaderboard
-    await page.evaluate(entry => localStorage.setItem('leaderboard', JSON.stringify([entry])), other);
+    await page.evaluate(entry => localStorage.setItem('summing.leaderboard', JSON.stringify([entry])), other);
 
     await page.locator('.cell').nth(5 * 9 + 4).click();
     await expect(page.locator('#leaderboardScreen')).toBeVisible({ timeout: 5000 });
@@ -205,7 +205,7 @@ test.describe('service worker', () => {
             const cache = await caches.open(keys[0]);
             return { keys, urls: (await cache.keys()).map(r => new URL(r.url).pathname).sort() };
         });
-        expect(cached.keys).toEqual(['summing-v10']);
+        expect(cached.keys).toEqual(['summing-v11']);
         expect(cached.urls).toEqual(
             ['/', '/config.js', '/game.js', '/icon.svg', '/index.html', '/logic.js', '/manifest.webmanifest', '/styles.css']
         );
@@ -505,7 +505,7 @@ test('a game abandoned before entering a name is recorded anonymously on this de
     await page.locator('#restartBtn').click();
     await expect(page.locator('.cell.filled')).toHaveCount(49);
 
-    const records = await page.evaluate(() => JSON.parse(localStorage.getItem('leaderboard')));
+    const records = await page.evaluate(() => JSON.parse(localStorage.getItem('summing.leaderboard')));
     expect(records).toHaveLength(1);
     expect(records[0]).toMatchObject({ name: '익명', score: 2980, status: 'cleared' });
 });
@@ -590,7 +590,7 @@ test.describe('server leaderboard', () => {
         // text/plain keeps the request "simple", so the browser sends no CORS preflight
         expect(submissions[0].contentType).toContain('text/plain');
         // the record is also kept locally as a fallback
-        const local = await page.evaluate(() => JSON.parse(localStorage.getItem('leaderboard')));
+        const local = await page.evaluate(() => JSON.parse(localStorage.getItem('summing.leaderboard')));
         expect(local).toHaveLength(1);
         expect(local[0].name).toBe('민수');
     });

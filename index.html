@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#FF6B9D">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icon.svg">
-    <title>Summing Mobile</title>
+    <title>Summing</title>
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,7 +17,7 @@
         <div class="game-container">
             <header class="game-header">
                 <div class="header-top">
-                    <h1>Summing Mobile</h1>
+                    <h1>Summing</h1>
                     <div class="header-tools">
                         <button type="button" class="btn-tool" data-action="howToPlay" data-i18n="howToPlay">How to Play</button>
                         <div class="lang-toggle" role="group" data-i18n-aria="language">
@@ -28,19 +28,19 @@
                 </div>
                 <div class="stats">
                     <div class="stat-item">
-                        <span class="stat-label" data-i18n="score">점수</span>
+                        <span class="stat-label" data-i18n="score">Score</span>
                         <span id="score" class="stat-value">0</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-label" data-i18n="moves">이동</span>
+                        <span class="stat-label" data-i18n="moves">Moves</span>
                         <span id="moves" class="stat-value">0</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-label" data-i18n="tiles">타일</span>
+                        <span class="stat-label" data-i18n="tiles">Tiles</span>
                         <span id="remaining" class="stat-value">49</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-label" data-i18n="best">최고</span>
+                        <span class="stat-label" data-i18n="best">Best</span>
                         <span id="best" class="stat-value">0</span>
                     </div>
                 </div>
@@ -50,7 +50,7 @@
 
             <div class="game-content">
                 <div class="stream-horizontal">
-                    <div class="stream-label" data-i18n="nextNumber">다음 숫자</div>
+                    <div class="stream-label" data-i18n="nextNumber">Next number</div>
                     <div class="stream-numbers" id="streamNumbers">
                         <span class="stream-num current">5</span>
                         <span class="stream-num">3</span>
@@ -65,10 +65,10 @@
                 </div>
 
                 <div class="game-actions">
-                    <button id="undoBtn" type="button" class="btn-small" disabled><span data-i18n="undo">되돌리기</span> (<span id="undoCount">3</span>)</button>
-                    <button id="hintBtn" type="button" class="btn-small"><span data-i18n="hint">힌트</span> (<span id="hintCount">3</span>)</button>
-                    <button id="restartBtn" type="button" class="btn-small" data-i18n="newGame">새 게임</button>
-                    <button id="recordsBtn" type="button" class="btn-small" data-i18n="records">기록 보기</button>
+                    <button id="undoBtn" type="button" class="btn-small" disabled><span data-i18n="undo">Undo</span> (<span id="undoCount">3</span>)</button>
+                    <button id="hintBtn" type="button" class="btn-small"><span data-i18n="hint">Hint</span> (<span id="hintCount">3</span>)</button>
+                    <button id="restartBtn" type="button" class="btn-small" data-i18n="newGame">New Game</button>
+                    <button id="recordsBtn" type="button" class="btn-small" data-i18n="records">Records</button>
                 </div>
             </div>
         </div>
@@ -78,7 +78,7 @@
         <div class="leaderboard-container">
             <header class="leaderboard-header">
                 <div class="header-top">
-                    <h1 data-i18n="leaderboard">리더보드</h1>
+                    <h1 data-i18n="leaderboard">Leaderboard</h1>
                     <div class="header-tools">
                         <button type="button" class="btn-tool" data-action="howToPlay" data-i18n="howToPlay">How to Play</button>
                         <div class="lang-toggle" role="group" data-i18n-aria="language">
@@ -90,40 +90,40 @@
             </header>
 
             <div class="game-result" id="gameResult">
-                <h2 id="resultTitle">게임 종료</h2>
+                <h2 id="resultTitle">Game Over</h2>
                 <div class="result-stats">
                     <div class="result-item">
-                        <span class="result-label" data-i18n="finalScore">최종 점수</span>
+                        <span class="result-label" data-i18n="finalScore">Final Score</span>
                         <span id="finalScore" class="result-value">0</span>
                     </div>
                     <div class="result-item">
-                        <span class="result-label" data-i18n="moveCount">이동 수</span>
+                        <span class="result-label" data-i18n="moveCount">Moves</span>
                         <span id="finalMoves" class="result-value">0</span>
                     </div>
                     <div class="result-item">
-                        <span class="result-label" data-i18n="tilesLeft">남은 타일</span>
+                        <span class="result-label" data-i18n="tilesLeft">Tiles Left</span>
                         <span id="finalRemaining" class="result-value">0</span>
                     </div>
                 </div>
                 <form id="nameForm" class="name-form hidden">
-                    <label for="playerName" data-i18n="nameLabel">이름을 입력해 기록을 저장하세요</label>
-                    <input id="playerName" type="text" maxlength="12" autocomplete="nickname" data-i18n-placeholder="namePlaceholder" placeholder="이름 (최대 12자)">
+                    <label for="playerName" data-i18n="nameLabel">Enter your name to save your record</label>
+                    <input id="playerName" type="text" maxlength="12" autocomplete="nickname" data-i18n-placeholder="namePlaceholder" placeholder="Name (max 12 characters)">
                     <div class="name-actions">
-                        <button type="submit" class="btn btn-primary" data-i18n="saveRecord">기록 저장</button>
-                        <button id="skipScoreBtn" type="button" class="btn btn-secondary" data-i18n="saveAnon">익명으로 저장</button>
+                        <button type="submit" class="btn btn-primary" data-i18n="saveRecord">Save Record</button>
+                        <button id="skipScoreBtn" type="button" class="btn btn-secondary" data-i18n="saveAnon">Save as Anonymous</button>
                     </div>
                 </form>
             </div>
 
             <div class="leaderboard-list">
-                <h3 data-i18n="topRecords">상위 기록</h3>
+                <h3 data-i18n="topRecords">Top Records</h3>
                 <p id="leaderboardStatus" class="leaderboard-status" aria-live="polite"></p>
                 <div id="leaderboardEntries" class="entries"></div>
             </div>
 
             <div class="leaderboard-actions">
-                <button id="newGameBtn" class="btn btn-primary" data-i18n="newGame">새 게임</button>
-                <button id="continueBtn" class="btn btn-secondary hidden" data-i18n="continue">계속하기</button>
+                <button id="newGameBtn" class="btn btn-primary" data-i18n="newGame">New Game</button>
+                <button id="continueBtn" class="btn btn-secondary hidden" data-i18n="continue">Continue</button>
             </div>
         </div>
     </div>

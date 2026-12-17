@@ -134,14 +134,37 @@ const t = (key, ...args) => {
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+// localStorage keys are prefixed: GitHub Pages serves every wall72 game from one origin,
+// so unprefixed keys would collide across games.
+const STORAGE_PREFIX = 'summing.';
+
+function isOwnLegacyValue(key, value) {
+    // Pre-prefix saves shared keys across games; only adopt a legacy value that
+    // actually belongs to this game, so migration never steals another game's data.
+    if (key === 'currentGame') return isValidSavedGame(value);
+    if (key === 'leaderboard') return Array.isArray(value) && normalizeEntries(value).length > 0;
+    return true;
+}
+
 function readStorage(key) {
     try {
-        const data = localStorage.getItem(key);
+        let data = localStorage.getItem(STORAGE_PREFIX + key);
+        if (data === null) {
+            const legacy = localStorage.getItem(key);
+            if (legacy !== null) {
+                const value = JSON.parse(legacy);
+                if (isOwnLegacyValue(key, value)) {
+                    localStorage.setItem(STORAGE_PREFIX + key, legacy);
+                    localStorage.removeItem(key);
+                    data = legacy;
+                }
+            }
+        }
         return data ? JSON.parse(data) : null;
     } catch (error) {
         console.warn(`Failed to read "${key}". Resetting saved data.`, error);
         try {
-            localStorage.removeItem(key);
+            localStorage.removeItem(STORAGE_PREFIX + key);
         } catch (removeError) {
             // storage unavailable
         }
@@ -151,7 +174,7 @@ function readStorage(key) {
 
 function writeStorage(key, value) {
     try {
-        localStorage.setItem(key, JSON.stringify(value));
+        localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(value));
     } catch (error) {
         console.warn(`Failed to save "${key}".`, error);
     }
